@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Resume Analyzer</h1>
+            <p>Upload your resume and job description to get instant compatibility analysis</p>
+        </header>
+
+        <main>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="resume">Upload Resume (PDF)</label>
+                    <input type="file" id="resume" name="resume" accept=".pdf" required>
+                    <small>Maximum file size: 16MB</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="job">Job Description</label>
+                    <textarea id="job" name="job" rows="10" 
+                              placeholder="Paste the job description here..." required></textarea>
+                </div>
+
+                <button type="submit" id="analyzeBtn">Analyze Resume</button>
+            </form>
+
+            {% if score is defined %}
+            <div class="results">
+                <div class="score-section">
+                    <h2>Match Score</h2>
+                    <div class="score-circle">
+                        <span>{{ score }}</span>%
+                    </div>
+                </div>
+
+                <div class="analysis-section">
+                    <h2>Skills Found</h2>
+                    <ul class="strengths-list">
+                        {% if skills %}
+                            {% for skill in skills %}
+                            <li>{{ skill }}</li>
+                            {% endfor %}
+                        {% else %}
+                            <li>No skills detected</li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <div class="analysis-section">
+                    <h2>Missing Skills</h2>
+                    <ul class="skills-list">
+                        {% if missing %}
+                            {% for skill in missing %}
+                            <li>{{ skill }}</li>
+                            {% endfor %}
+                        {% else %}
+                            <li>All skills found!</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>
